@@ -6,7 +6,8 @@
       ./hardware-configuration.nix
     ];
   
-  
+  services.flatpak.enable = true;
+  services.ratbagd.enable = true;
   programs.sway.enable = true;
 
   hardware.graphics = {
@@ -22,9 +23,9 @@
   };
   
   # Bootloader.
-  boot.loader.grub.enable = true;
-  boot.loader.grub.device = "/dev/vda";
-  boot.loader.grub.useOSProber = true;
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;  
+
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -83,10 +84,12 @@
   firefox
   foot
   gnome-themes-extra
+  piper
   steam
   qt5.qtwayland
   qt6.qtwayland
   xfce.thunar
+  wofi
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
