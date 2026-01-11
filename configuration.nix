@@ -83,7 +83,6 @@
   firefox
   foot
   gnome-themes-extra
-  nautilus
   steam
   qt5.qtwayland
   qt6.qtwayland
